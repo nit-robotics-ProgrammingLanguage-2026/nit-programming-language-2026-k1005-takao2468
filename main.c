@@ -9,27 +9,37 @@ typedef struct {
 int main(void)
 {
     Item items[5];
-    int i;
-    for (i = 0; i < 5; i++)
+    Item *p = items;
+
+    long long total = 0;
+    long long max_value = -1;
+    int max_id = 0;
+
+    // 5個の商品データを入力する
+    for (int i = 0; i < 5; i++)
     {
-        scanf("%d %d %d", &items[i].id, &items[i].price, &items[i].qty);
+        p = &items[i];
+
+        scanf("%d %d %d", &p->id, &p->price, &p->qty);
     }
 
-    int total = 0;
-    int max_val = items[0].price * items[0].qty;
-    int max_id = items[0].id;
-
-    for (i = 0; i < 5; i++)
+    // 全商品の合計金額と最大在庫金額を計算する
+    for (int i = 0; i < 5; i++)
     {
-        int val = items[i].price * items[i].qty;
-        total += val;
-        if (val > max_val)
+        p = &items[i];
+
+        long long value = (long long)p->price * p->qty;
+
+        total += value;
+
+        if (value > max_value)
         {
-            max_val = val;
-            max_id = items[i].id;
+            max_value = value;
+            max_id = p->id;
         }
     }
 
-    printf("total=%d max_id=%d\n", total, max_id);
+    printf("%lld %d", total, max_id);
+
     return 0;
 }
